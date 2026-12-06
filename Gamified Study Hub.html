@@ -223,7 +223,7 @@
         </header>
 
         <!-- Page Navigation -->
-        <nav class="bg-white rounded-2xl border border-slate-200/80 shadow-soft p-2 grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <nav class="bg-white rounded-2xl border border-slate-200/80 shadow-soft p-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             <button id="dashboardNavBtn" onclick="switchStudyPage('dashboard')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#2563EB] text-white font-bold text-sm transition-all cursor-pointer">
                 <i class="fa-solid fa-house"></i>
                 <span>لوحة التحكم</span>
@@ -239,6 +239,14 @@
             <button id="rewardsNavBtn" onclick="switchStudyPage('rewards')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer">
                 <i class="fa-solid fa-store"></i>
                 <span>متجر المكافآت</span>
+            </button>
+            <button id="notesNavBtn" onclick="switchStudyPage('notes')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer">
+                <i class="fa-solid fa-note-sticky"></i>
+                <span>Notes</span>
+            </button>
+            <button id="calendarNavBtn" onclick="switchStudyPage('calendar')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Calendar</span>
             </button>
         </nav>
 
@@ -573,6 +581,153 @@
         </section>
         </section>
 
+        <!-- Personal Notes Page -->
+        <section id="notesPage" class="hidden space-y-6">
+            <div class="bg-gradient-to-br from-amber-50 via-white to-blue-50 rounded-3xl border border-amber-200/80 shadow-soft p-5 sm:p-7">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-note-sticky"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Notes</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">اكتب خطتك أو أي ملاحظات للمذاكرة واحفظها هنا</p>
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="addNote(event)" class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5 sm:p-7 space-y-4">
+                <div>
+                    <label for="noteTitleInput" class="block text-sm font-bold text-slate-700 mb-1.5">عنوان الملاحظة</label>
+                    <input id="noteTitleInput" type="text" maxlength="120" required placeholder="مثال: خطة مذاكرة بكرة"
+                        class="clean-input w-full">
+                </div>
+                <div>
+                    <label for="noteContentInput" class="block text-sm font-bold text-slate-700 mb-1.5">الملاحظة</label>
+                    <textarea id="noteContentInput" rows="5" required placeholder="اكتب المواد أو المهام اللي حابب تذاكرها..."
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 resize-y"></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>حفظ الملاحظة</span>
+                    </button>
+                </div>
+            </form>
+
+            <div>
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-3">ملاحظاتي</h3>
+                <div id="notesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- Full Calendar Page -->
+        <section id="calendarPage" class="hidden space-y-6">
+            <div class="bg-gradient-to-br from-blue-50 via-white to-violet-50 rounded-3xl border border-blue-200/80 shadow-soft p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Calendar</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">نظّم مواعيدك والمحاضرات والسكاشن والكويزات في تقويم واحد</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="goToCurrentCalendarMonth()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-[#2563EB] hover:bg-blue-50 cursor-pointer">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <span>النهارده</span>
+                    </button>
+                </div>
+            </div>
+
+            <section class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <button type="button" onclick="changeCalendarMonth(-1)" aria-label="الشهر السابق" class="w-10 h-10 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <h3 id="calendarPageMonthLabel" class="text-base sm:text-lg font-extrabold text-[#0F172A]"></h3>
+                    <button type="button" onclick="changeCalendarMonth(1)" aria-label="الشهر التالي" class="w-10 h-10 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1 sm:gap-2 mb-2 text-center">
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">السبت</span>
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">الأحد</span>
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">الاثنين</span>
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">الثلاثاء</span>
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">الأربعاء</span>
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">الخميس</span>
+                    <span class="py-2 text-[10px] sm:text-xs font-extrabold text-slate-500">الجمعة</span>
+                </div>
+                <div id="calendarMonthGrid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+            </section>
+
+            <section class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A]">مواعيد اليوم</h3>
+                        <p id="calendarSelectedDateLabel" class="mt-1 text-xs sm:text-sm font-semibold text-slate-500"></p>
+                    </div>
+                    <button type="button" onclick="prepareCalendarEventForm()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة موعد</span>
+                    </button>
+                </div>
+
+                <form id="calendarEventForm" onsubmit="saveCalendarEvent(event)" class="hidden mb-6 rounded-2xl border border-blue-100 bg-blue-50/40 p-4 sm:p-5 space-y-4">
+                    <input id="calendarEventIdInput" type="hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="sm:col-span-2">
+                            <label for="calendarEventTitleInput" class="block text-xs font-bold text-slate-700 mb-1.5">اسم الموعد</label>
+                            <input id="calendarEventTitleInput" type="text" maxlength="120" required placeholder="مثال: محاضرة شبكات"
+                                class="clean-input w-full">
+                        </div>
+                        <div>
+                            <label for="calendarEventTypeInput" class="block text-xs font-bold text-slate-700 mb-1.5">نوع الموعد</label>
+                            <select id="calendarEventTypeInput" class="clean-select w-full cursor-pointer">
+                                <option value="appointment">موعد شخصي</option>
+                                <option value="lecture">محاضرة</option>
+                                <option value="section">سكشن</option>
+                                <option value="quiz">كويز</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="calendarEventDateInput" class="block text-xs font-bold text-slate-700 mb-1.5">التاريخ</label>
+                            <input id="calendarEventDateInput" type="date" required class="clean-input w-full font-en">
+                        </div>
+                        <div>
+                            <label for="calendarEventStartInput" class="block text-xs font-bold text-slate-700 mb-1.5">من الساعة</label>
+                            <input id="calendarEventStartInput" type="time" class="clean-input w-full font-en" onchange="document.getElementById('calendarEventEndInput').setCustomValidity('')">
+                        </div>
+                        <div>
+                            <label for="calendarEventEndInput" class="block text-xs font-bold text-slate-700 mb-1.5">إلى الساعة</label>
+                            <input id="calendarEventEndInput" type="time" class="clean-input w-full font-en" onchange="this.setCustomValidity('')">
+                        </div>
+                        <div>
+                            <label for="calendarEventLocationInput" class="block text-xs font-bold text-slate-700 mb-1.5">المكان (اختياري)</label>
+                            <input id="calendarEventLocationInput" type="text" maxlength="120" placeholder="قاعة أو رابط المحاضرة"
+                                class="clean-input w-full">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label for="calendarEventDetailsInput" class="block text-xs font-bold text-slate-700 mb-1.5">ملاحظات (اختياري)</label>
+                            <textarea id="calendarEventDetailsInput" rows="2" maxlength="500" placeholder="تفاصيل إضافية..."
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 resize-y"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-2">
+                        <button id="cancelCalendarEditBtn" type="button" onclick="resetCalendarEventForm()" class="hidden rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">إلغاء التعديل</button>
+                        <button id="calendarEventSubmitBtn" type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>حفظ الموعد</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="calendarAgendaList" class="space-y-3"></div>
+            </section>
+        </section>
+
         <!-- Week Summary Page -->
         <section id="summaryPage" class="hidden space-y-6">
             <div class="bg-gradient-to-br from-blue-50 via-white to-violet-50 rounded-3xl border border-blue-200/80 shadow-soft p-5 sm:p-7">
@@ -738,7 +893,7 @@
         <footer class="pt-2 pb-6 text-center text-slate-400 text-xs sm:text-sm font-medium">
             <p class="inline-flex items-center gap-2">
                 <i class="fa-solid fa-database text-[#2563EB]"></i>
-                <span>جميع المواد، النقاط، حدود اليوم، والتايمر الترفيهي محفوظة تلقائياً في LocalStorage</span>
+                <span>مواعيدك وملاحظاتك والمواد والنقاط محفوظة تلقائياً في LocalStorage</span>
             </p>
         </footer>
     </div>
@@ -1064,6 +1219,12 @@
             'fa-solid fa-car',
             'fa-solid fa-star'
         ];
+        const CALENDAR_EVENT_META = {
+            appointment: { label: 'موعد شخصي', icon: 'fa-solid fa-calendar-check', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200', dotClass: 'bg-blue-500' },
+            lecture: { label: 'محاضرة', icon: 'fa-solid fa-chalkboard-user', badgeClass: 'bg-violet-50 text-violet-700 border-violet-200', dotClass: 'bg-violet-500' },
+            section: { label: 'سكشن', icon: 'fa-solid fa-users', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', dotClass: 'bg-emerald-500' },
+            quiz: { label: 'كويز', icon: 'fa-solid fa-file-circle-question', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', dotClass: 'bg-rose-500' }
+        };
 
         // Start the current week on Saturday and recalculate when the app opens on a new day.
         const TODAY = new Date();
@@ -1094,6 +1255,10 @@
             schedule: JSON.parse(JSON.stringify(INITIAL_DAYS_TEMPLATE)),
             completedSessions: {}, // { "sat-0": true }
             tasks: [], // [{ id, title, dayId, subjectKey, priority, completed }]
+            notes: [],
+            calendarEvents: [],
+            calendarViewMonth: `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}`,
+            calendarSelectedDate: getTodayDateKey(),
             weekOffset: 0,
             selectedDayId: 'sat',
             summarySubjectKey: 'sub1',
@@ -1153,6 +1318,39 @@
                     }
                     if (parsed.completedSessions) state.completedSessions = parsed.completedSessions;
                     if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+                    if (Array.isArray(parsed.notes)) {
+                        state.notes = parsed.notes.filter(note =>
+                            note && typeof note.id === 'string' &&
+                            typeof note.title === 'string' &&
+                            typeof note.content === 'string' &&
+                            typeof note.createdAt === 'number'
+                        );
+                    }
+                    if (Array.isArray(parsed.calendarEvents)) {
+                        state.calendarEvents = parsed.calendarEvents
+                            .filter(item =>
+                                item && typeof item.id === 'string' && /^[a-zA-Z0-9_-]+$/.test(item.id) &&
+                                typeof item.title === 'string' &&
+                                Object.prototype.hasOwnProperty.call(CALENDAR_EVENT_META, item.type) &&
+                                isValidCalendarDate(item.date)
+                            )
+                            .map(item => ({
+                                id: item.id,
+                                title: item.title,
+                                type: item.type,
+                                date: item.date,
+                                startTime: typeof item.startTime === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(item.startTime) ? item.startTime : '',
+                                endTime: typeof item.endTime === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(item.endTime) ? item.endTime : '',
+                                location: typeof item.location === 'string' ? item.location : '',
+                                details: typeof item.details === 'string' ? item.details : ''
+                            }));
+                    }
+                    if (typeof parsed.calendarViewMonth === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(parsed.calendarViewMonth)) {
+                        state.calendarViewMonth = parsed.calendarViewMonth;
+                    }
+                    if (isValidCalendarDate(parsed.calendarSelectedDate)) {
+                        state.calendarSelectedDate = parsed.calendarSelectedDate;
+                    }
                     if (typeof parsed.weekOffset === 'number') state.weekOffset = parsed.weekOffset;
                     if (parsed.selectedDayId) state.selectedDayId = parsed.selectedDayId;
                     if (parsed.summarySubjectKey) state.summarySubjectKey = parsed.summarySubjectKey;
@@ -2872,11 +3070,13 @@
             `).join('');
         }
 
-        function switchStudyPage(page) {
+        function switchStudyPage(page, updateHash = true) {
             const dashboardPage = document.getElementById('dashboardPage');
             const subjectsPage = document.getElementById('subjectsPage');
             const summaryPage = document.getElementById('summaryPage');
             const rewardsPage = document.getElementById('rewardsPage');
+            const notesPage = document.getElementById('notesPage');
+            const calendarPage = document.getElementById('calendarPage');
             const activeTimerSection = document.getElementById('activeTimerSection');
             const navigation = document.querySelector('nav');
 
@@ -2888,12 +3088,16 @@
             subjectsPage.classList.toggle('hidden', page !== 'subjects');
             summaryPage.classList.toggle('hidden', page !== 'summary');
             rewardsPage.classList.toggle('hidden', page !== 'rewards');
+            notesPage.classList.toggle('hidden', page !== 'notes');
+            calendarPage.classList.toggle('hidden', page !== 'calendar');
 
             const ids = {
                 dashboard: 'dashboardNavBtn',
                 subjects: 'subjectsNavBtn',
                 summary: 'summaryNavBtn',
-                rewards: 'rewardsNavBtn'
+                rewards: 'rewardsNavBtn',
+                notes: 'notesNavBtn',
+                calendar: 'calendarNavBtn'
             };
             Object.entries(ids).forEach(([key, id]) => {
                 const button = document.getElementById(id);
@@ -2906,7 +3110,288 @@
             if (page === 'subjects') renderMaterialsPage();
             if (page === 'summary') renderWeekSummary();
             if (page === 'rewards') renderRewardsStore();
+            if (page === 'notes') renderNotes();
+            if (page === 'calendar') renderCalendarPage();
+            if (updateHash && window.location.hash !== `#${page}`) {
+                window.location.hash = page;
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addNote(event) {
+            event.preventDefault();
+            const titleInput = document.getElementById('noteTitleInput');
+            const contentInput = document.getElementById('noteContentInput');
+            const title = titleInput.value.trim();
+            const content = contentInput.value.trim();
+            if (!title || !content) return;
+
+            state.notes.unshift({
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                title,
+                content,
+                createdAt: Date.now()
+            });
+            saveState();
+            event.target.reset();
+            renderNotes();
+        }
+
+        function deleteNote(noteId) {
+            state.notes = state.notes.filter(note => note.id !== noteId);
+            saveState();
+            renderNotes();
+        }
+
+        function renderNotes() {
+            const list = document.getElementById('notesList');
+            if (!list) return;
+            if (state.notes.length === 0) {
+                list.innerHTML = `
+                    <div class="md:col-span-2 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+                        <i class="fa-regular fa-note-sticky text-3xl text-slate-300"></i>
+                        <p class="mt-3 text-sm font-bold text-slate-500">لسه مفيش ملاحظات — اكتب أول خطة مذاكرة ليك</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = state.notes.map(note => `
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+                    <div class="flex items-start justify-between gap-3">
+                        <h4 class="min-w-0 break-words text-base font-extrabold text-[#0F172A]">${escapeHTML(note.title)}</h4>
+                        <button type="button" onclick="deleteNote('${escapeHTML(note.id)}')" aria-label="حذف الملاحظة"
+                            class="shrink-0 rounded-lg p-2 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <p class="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">${escapeHTML(note.content)}</p>
+                    <time class="mt-4 block text-[11px] font-medium text-slate-400">${new Date(note.createdAt).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}</time>
+                </article>
+            `).join('');
+        }
+
+        function isValidCalendarDate(value) {
+            if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+            const [year, month, day] = value.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+        }
+
+        function getCalendarDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function renderCalendarPage() {
+            const [year, month] = state.calendarViewMonth.split('-').map(Number);
+            const monthDate = new Date(year, month - 1, 1);
+            document.getElementById('calendarPageMonthLabel').textContent =
+                `${ARABIC_MONTHS[monthDate.getMonth()]} ${monthDate.getFullYear()}`;
+
+            const grid = document.getElementById('calendarMonthGrid');
+            const leadingDays = (monthDate.getDay() + 1) % 7;
+            const daysInMonth = new Date(year, month, 0).getDate();
+            const cellCount = Math.ceil((leadingDays + daysInMonth) / 7) * 7;
+            const today = getTodayDateKey();
+
+            grid.innerHTML = Array.from({ length: cellCount }, (_, index) => {
+                const day = index - leadingDays + 1;
+                if (day < 1 || day > daysInMonth) {
+                    return '<div class="min-h-[58px] sm:min-h-[82px] rounded-xl bg-slate-50/60"></div>';
+                }
+
+                const dateKey = getCalendarDateKey(new Date(year, month - 1, day));
+                const dayEvents = state.calendarEvents.filter(item => item.date === dateKey);
+                const isSelected = dateKey === state.calendarSelectedDate;
+                const isToday = dateKey === today;
+                const dots = dayEvents.slice(0, 4).map(item =>
+                    `<span class="h-1.5 w-1.5 rounded-full ${CALENDAR_EVENT_META[item.type].dotClass}" title="${escapeHTML(item.title)}"></span>`
+                ).join('');
+
+                return `
+                    <button type="button" onclick="selectCalendarDate('${dateKey}')" aria-label="${new Date(year, month - 1, day).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })}${dayEvents.length ? `، ${dayEvents.length} مواعيد` : ''}"
+                        class="min-h-[58px] sm:min-h-[82px] rounded-xl border p-1.5 sm:p-2 text-right transition-colors cursor-pointer ${isSelected ? 'border-[#2563EB] bg-blue-50 ring-2 ring-blue-100' : 'border-slate-100 bg-white hover:border-blue-200 hover:bg-blue-50/40'}">
+                        <span class="flex items-center justify-between gap-1">
+                            <span class="flex h-6 w-6 items-center justify-center rounded-full font-en text-xs font-extrabold ${isToday ? 'bg-[#2563EB] text-white' : 'text-slate-700'}">${day}</span>
+                            ${dayEvents.length ? `<span class="font-en text-[9px] font-bold text-slate-400">${dayEvents.length}</span>` : ''}
+                        </span>
+                        <span class="mt-2 flex min-h-2 items-center gap-1">${dots}${dayEvents.length > 4 ? `<span class="font-en text-[9px] text-slate-400">+${dayEvents.length - 4}</span>` : ''}</span>
+                    </button>
+                `;
+            }).join('');
+
+            renderCalendarAgenda();
+        }
+
+        function renderCalendarAgenda() {
+            const date = state.calendarSelectedDate;
+            const [year, month, day] = date.split('-').map(Number);
+            const selectedDate = new Date(year, month - 1, day);
+            const events = state.calendarEvents
+                .filter(item => item.date === date)
+                .sort((a, b) => (a.startTime || '99:99').localeCompare(b.startTime || '99:99'));
+
+            document.getElementById('calendarSelectedDateLabel').textContent =
+                selectedDate.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const list = document.getElementById('calendarAgendaList');
+            if (!events.length) {
+                list.innerHTML = `
+                    <div class="rounded-2xl border border-dashed border-slate-300 bg-[#F8FAFC] p-7 text-center">
+                        <i class="fa-regular fa-calendar text-3xl text-slate-300"></i>
+                        <p class="mt-3 text-sm font-bold text-slate-500">مفيش مواعيد مسجلة في اليوم ده</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = events.map(item => {
+                const meta = CALENDAR_EVENT_META[item.type];
+                const time = item.startTime
+                    ? `${escapeHTML(item.startTime)}${item.endTime ? ` - ${escapeHTML(item.endTime)}` : ''}`
+                    : 'الوقت غير محدد';
+                return `
+                    <article class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold ${meta.badgeClass}">
+                                        <i class="${meta.icon}"></i>
+                                        ${meta.label}
+                                    </span>
+                                    <span class="font-en text-xs font-bold text-slate-500">${time}</span>
+                                </div>
+                                <h4 class="break-words text-base font-extrabold text-[#0F172A]">${escapeHTML(item.title)}</h4>
+                                ${item.location ? `<p class="mt-2 flex items-center gap-2 text-xs font-semibold text-slate-500"><i class="fa-solid fa-location-dot"></i>${escapeHTML(item.location)}</p>` : ''}
+                                ${item.details ? `<p class="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-600">${escapeHTML(item.details)}</p>` : ''}
+                            </div>
+                            <div class="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+                                <button type="button" onclick="editCalendarEvent('${item.id}')" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                                    <i class="fa-solid fa-pen"></i><span>تعديل</span>
+                                </button>
+                                <button type="button" onclick="deleteCalendarEvent('${item.id}')" aria-label="حذف الموعد" class="rounded-lg border border-rose-100 px-3 py-2 text-rose-600 hover:bg-rose-50 cursor-pointer">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function selectCalendarDate(date) {
+            if (!isValidCalendarDate(date)) return;
+            state.calendarSelectedDate = date;
+            state.calendarViewMonth = date.slice(0, 7);
+            saveState();
+            renderCalendarPage();
+        }
+
+        function changeCalendarMonth(delta) {
+            const [year, month] = state.calendarViewMonth.split('-').map(Number);
+            const nextMonth = new Date(year, month - 1 + delta, 1);
+            state.calendarViewMonth = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`;
+            state.calendarSelectedDate = getCalendarDateKey(nextMonth);
+            saveState();
+            renderCalendarPage();
+        }
+
+        function goToCurrentCalendarMonth() {
+            state.calendarSelectedDate = getTodayDateKey();
+            state.calendarViewMonth = state.calendarSelectedDate.slice(0, 7);
+            saveState();
+            renderCalendarPage();
+        }
+
+        function prepareCalendarEventForm() {
+            resetCalendarEventForm(false);
+            const form = document.getElementById('calendarEventForm');
+            form.classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('calendarEventTitleInput').focus();
+        }
+
+        function resetCalendarEventForm(hideForm = true) {
+            const form = document.getElementById('calendarEventForm');
+            form.reset();
+            form.classList.toggle('hidden', hideForm);
+            document.getElementById('calendarEventIdInput').value = '';
+            document.getElementById('calendarEventDateInput').value = state.calendarSelectedDate;
+            document.getElementById('calendarEventEndInput').setCustomValidity('');
+            document.getElementById('cancelCalendarEditBtn').classList.add('hidden');
+            document.getElementById('calendarEventSubmitBtn').innerHTML =
+                '<i class="fa-solid fa-floppy-disk"></i><span>حفظ الموعد</span>';
+        }
+
+        function editCalendarEvent(eventId) {
+            const item = state.calendarEvents.find(event => event.id === eventId);
+            if (!item) return;
+            const form = document.getElementById('calendarEventForm');
+            form.classList.remove('hidden');
+            document.getElementById('calendarEventIdInput').value = item.id;
+            document.getElementById('calendarEventTitleInput').value = item.title;
+            document.getElementById('calendarEventTypeInput').value = item.type;
+            document.getElementById('calendarEventDateInput').value = item.date;
+            document.getElementById('calendarEventStartInput').value = item.startTime;
+            document.getElementById('calendarEventEndInput').value = item.endTime;
+            document.getElementById('calendarEventLocationInput').value = item.location;
+            document.getElementById('calendarEventDetailsInput').value = item.details;
+            document.getElementById('cancelCalendarEditBtn').classList.remove('hidden');
+            document.getElementById('calendarEventSubmitBtn').innerHTML =
+                '<i class="fa-solid fa-floppy-disk"></i><span>حفظ التعديلات</span>';
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function saveCalendarEvent(event) {
+            event.preventDefault();
+            const startTime = document.getElementById('calendarEventStartInput').value;
+            const endInput = document.getElementById('calendarEventEndInput');
+            const endTime = endInput.value;
+            endInput.setCustomValidity('');
+            if (endTime && (!startTime || endTime <= startTime)) {
+                endInput.setCustomValidity(startTime ? 'وقت النهاية يجب أن يكون بعد وقت البداية' : 'أدخل وقت البداية أولاً');
+                endInput.reportValidity();
+                return;
+            }
+
+            const date = document.getElementById('calendarEventDateInput').value;
+            if (!isValidCalendarDate(date)) return;
+            const eventId = document.getElementById('calendarEventIdInput').value;
+            const calendarEvent = {
+                id: eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                title: document.getElementById('calendarEventTitleInput').value.trim(),
+                type: document.getElementById('calendarEventTypeInput').value,
+                date,
+                startTime,
+                endTime,
+                location: document.getElementById('calendarEventLocationInput').value.trim(),
+                details: document.getElementById('calendarEventDetailsInput').value.trim()
+            };
+            if (!calendarEvent.title || !Object.prototype.hasOwnProperty.call(CALENDAR_EVENT_META, calendarEvent.type)) return;
+
+            const existingIndex = state.calendarEvents.findIndex(item => item.id === eventId);
+            if (existingIndex >= 0) {
+                state.calendarEvents[existingIndex] = calendarEvent;
+            } else {
+                state.calendarEvents.push(calendarEvent);
+            }
+            state.calendarSelectedDate = date;
+            state.calendarViewMonth = date.slice(0, 7);
+            saveState();
+            resetCalendarEventForm();
+            renderCalendarPage();
+        }
+
+        function deleteCalendarEvent(eventId) {
+            state.calendarEvents = state.calendarEvents.filter(item => item.id !== eventId);
+            if (document.getElementById('calendarEventIdInput').value === eventId) {
+                resetCalendarEventForm();
+            }
+            saveState();
+            renderCalendarPage();
         }
 
         function renderWeekSummary() {
@@ -3181,6 +3666,16 @@
             }
         });
 
+        window.addEventListener('hashchange', () => {
+            const page = window.location.hash.slice(1);
+            const validPages = ['dashboard', 'subjects', 'summary', 'rewards', 'notes', 'calendar'];
+            if (validPages.includes(page)) {
+                switchStudyPage(page, false);
+            } else if (!page) {
+                switchStudyPage('dashboard', false);
+            }
+        });
+
         // Initialize App on DOMContentLoaded
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
@@ -3204,6 +3699,9 @@
                 refreshTodayMarker();
                 updateNotifications();
             }, 60000);
+            const initialPage = window.location.hash.slice(1);
+            const validPages = ['dashboard', 'subjects', 'summary', 'rewards', 'notes', 'calendar'];
+            switchStudyPage(validPages.includes(initialPage) ? initialPage : 'dashboard', false);
         });
     </script>
 </body>
